@@ -49,12 +49,12 @@ export default function App() {
     <button type="button" onClick={data.refresh}>Обновить список</button>
     <button type="button" disabled={disabled} onClick={reset}>Восстановить набор</button>
     <p role="status">{data.pending ? 'Сохранение…' : notice}</p>
-    {data.mutationError && <p role="alert">Изменение не подтверждено: {data.mutationError.message}. При сетевой ошибке обновите список перед повтором.</p>}
+    {data.mutationError && <p role="alert">Изменение не подтверждено: {data.mutationError.message.replace(/\.$/, '')}. При сетевой ошибке обновите список перед повтором.</p>}
     {categories.length > 0 && <TaskForm key={editingTask?.id ?? 'new'} categories={categories} initialTask={editingTask} onSave={save} onCancel={() => setEditingTask(null)} disabled={disabled} />}
     <section aria-busy={data.status === 'loading'}>
       <h2>Результат запроса</h2>
       {data.status === 'loading' && <p>Загрузка… Предыдущие данные могут быть устаревшими.</p>}
-      {data.status === 'error' && <p role="alert">Не удалось обновить список: {data.error?.message}. Показан последний успешный результат. Нажмите «Обновить список».</p>}
+      {data.status === 'error' && <p role="alert">Не удалось обновить список: {data.error?.message.replace(/\.$/, '')}. Показан последний успешный результат. Нажмите «Обновить список».</p>}
       {data.status === 'ready' && tasks.length === 0 && <p>По выбранным условиям задач нет.</p>}
       <p>В последней полученной выборке: {meta.total}; выполнено: {tasks.filter(t => t.completed).length}.</p>
       <TaskList tasks={tasks} categories={categories} disabled={disabled} onEdit={setEditingTask} onToggle={toggle} onDelete={remove} />
