@@ -1,0 +1,22 @@
+
+> tip-practice-13@1.0.0 check:markers
+> node tools/check-test-markers.mjs
+
+Найдены отключённые или незавершённые тесты:
+- integration/api.test.js:101: test.todo('POST отклоняет неверный media type, пустой и сломанный JSON');
+- integration/api.test.js:102: test.todo('валидация отклоняет неизвестное поле и несуществующую категорию без изменения данных');
+- integration/api.test.js:103: test.todo('405 содержит Allow, а OPTIONS возвращает CORS-заголовки');
+- integration/api.test.js:104: test.todo('SQLSTATE внешнего ключа и соединения переводятся в безопасные ошибки API');
+- integration/api.test.js:105: test.todo('гонка удаления между requireTask и PATCH возвращает 404');
+- unit/config.test.js:24: test.todo('readConfig отклоняет отсутствие DATABASE_URL и строку из пробелов');
+- unit/config.test.js:25: test.todo('readConfig отклоняет порт вне диапазона и нечисловой порт');
+- unit/config.test.js:26: test.todo('readConfig принимает только true или false для ENABLE_DEBUG_RESET');
+- unit/query-builders.test.js:48: test.todo('escapeLikePattern экранирует %, _ и обратную косую черту');
+- unit/query-builders.test.js:49: test.todo('SELECT не помещает пользовательский q в SQL-текст');
+- unit/query-builders.test.js:50: test.todo('UPDATE одного completed сохраняет значение false');
+- unit/query-builders.test.js:51: test.todo('UPDATE отклоняет пустой и неизвестный набор изменений');
+- unit/store.test.js:90: test.todo('reset при ошибке выполняет ROLLBACK, release и пробрасывает исходную ошибку');
+- unit/validation.test.js:70: test.todo('validateTaskInput отклоняет не-объект, массив и null');
+- unit/validation.test.js:71: test.todo('validateTaskInput сообщает обязательные и неизвестные поля POST');
+- unit/validation.test.js:72: test.todo('validateTaskInput отклоняет пустой PATCH и несуществующую категорию');
+- unit/validation.test.js:73: test.todo('validateTaskInput проверяет границы title, priority и тип completed');

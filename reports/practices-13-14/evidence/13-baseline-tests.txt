@@ -1,0 +1,53 @@
+
+> tip-practice-13@1.0.0 test
+> node --test tests/unit/*.test.js tests/integration/*.test.js
+
+✔ health подтверждает БД и не раскрывает Express (22.741417ms)
+✔ GET списка применяет четыре фильтра (5.431792ms)
+✔ GET по id различает неверный, отсутствующий и существующий id (5.169041ms)
+✔ POST → PATCH → DELETE сохраняет контракт (9.4775ms)
+✔ debug reset доступен только при явном включении (2.685708ms)
+✔ POST отклоняет неверный media type, пустой и сломанный JSON (0.056959ms) # TODO
+✔ валидация отклоняет неизвестное поле и несуществующую категорию без изменения данных (0.026ms) # TODO
+✔ 405 содержит Allow, а OPTIONS возвращает CORS-заголовки (0.021125ms) # TODO
+✔ SQLSTATE внешнего ключа и соединения переводятся в безопасные ошибки API (0.027666ms) # TODO
+✔ гонка удаления между requireTask и PATCH возвращает 404 (0.065042ms) # TODO
+✔ readConfig читает полную корректную конфигурацию (1.383166ms)
+✔ readConfig использует безопасные значения по умолчанию (0.102833ms)
+✔ readConfig отклоняет отсутствие DATABASE_URL и строку из пробелов (0.0415ms) # TODO
+✔ readConfig отклоняет порт вне диапазона и нечисловой порт (0.494583ms) # TODO
+✔ readConfig принимает только true или false для ENABLE_DEBUG_RESET (0.267917ms) # TODO
+✔ escapeLikePattern не изменяет обычный текст (0.407333ms)
+✔ SELECT без фильтров не содержит WHERE и имеет порядок (0.41725ms)
+✔ SELECT нумерует все параметры в фиксированном порядке (0.803459ms)
+✔ UPDATE использует фиксированный порядок независимо от JSON (0.129625ms)
+✔ escapeLikePattern экранирует %, _ и обратную косую черту (0.040833ms) # TODO
+✔ SELECT не помещает пользовательский q в SQL-текст (0.034666ms) # TODO
+✔ UPDATE одного completed сохраняет значение false (0.0365ms) # TODO
+✔ UPDATE отклоняет пустой и неизвестный набор изменений (0.035125ms) # TODO
+✔ createPostgresStore требует объект с query (0.85675ms)
+✔ ping и список категорий возвращают строки драйвера (0.643416ms)
+✔ getTask возвращает строку или null и параметризует id (0.284291ms)
+✔ createTask оставляет completed базе и возвращает RETURNING (0.096417ms)
+✔ updateTask и deleteTask обрабатывают отсутствующую строку (0.136916ms)
+✔ reset выполняет COMMIT одним client и освобождает его (0.228084ms)
+✔ reset при ошибке выполняет ROLLBACK, release и пробрасывает исходную ошибку (0.045458ms) # TODO
+✔ parsePositiveId принимает диапазон integer PostgreSQL (0.478666ms)
+✔ parsePositiveId отклоняет неоднозначные и недопустимые значения (0.07ms)
+✔ parseFilters разбирает полный набор фильтров (0.417625ms)
+✔ parseFilters возвращает нейтральные значения без query (0.061541ms)
+✔ parseFilters отклоняет неизвестный и повторённый параметр (0.218834ms)
+✔ validateTaskInput нормализует POST без изменения исходного объекта (0.134542ms)
+✔ validateTaskInput сохраняет false при частичном обновлении (0.058125ms)
+✔ validateTaskInput отклоняет не-объект, массив и null (0.035083ms) # TODO
+✔ validateTaskInput сообщает обязательные и неизвестные поля POST (0.050709ms) # TODO
+✔ validateTaskInput отклоняет пустой PATCH и несуществующую категорию (0.081667ms) # TODO
+✔ validateTaskInput проверяет границы title, priority и тип completed (0.044042ms) # TODO
+ℹ tests 41
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 17
+ℹ duration_ms 146.31975

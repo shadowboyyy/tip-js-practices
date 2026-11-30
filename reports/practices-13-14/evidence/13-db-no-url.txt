@@ -1,0 +1,27 @@
+✖ CRUD работает на отдельной учебной базе PostgreSQL (0.508625ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 45.642709
+
+✖ failing tests:
+
+test at tests/database/postgres.test.js:6:1
+✖ CRUD работает на отдельной учебной базе PostgreSQL (0.508625ms)
+  AssertionError [ERR_ASSERTION]: Для test:db требуется локальный DATABASE_URL.
+      at TestContext.<anonymous> (file:///Users/ww/Documents/ChatGPT/%D0%BF%D1%80%D0%B0%D1%82%D0%B8%D0%BA%D0%B8%204-6%20+%20%D0%BE%D1%82%D1%87%D0%B5%D1%82/remaining-practices-work/practice-13/tests/database/postgres.test.js:8:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

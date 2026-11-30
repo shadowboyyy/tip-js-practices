@@ -1,0 +1,19 @@
+
+> tip-practice-14@1.0.0 check:markers
+> node tools/check-test-markers.mjs
+
+Найдены отключённые или незавершённые тесты:
+- integration/health.test.js:3: test.todo('GET /health/live отвечает 200 без обращения к PostgreSQL');
+- integration/health.test.js:4: test.todo('GET /health/ready отвечает 200 и сообщает версию при доступной базе');
+- integration/health.test.js:5: test.todo('GET /health/ready отвечает 503 без внутренних деталей при отказе базы');
+- unit/lifecycle.test.js:3: test.todo('shutdown прекращает приём запросов, закрывает pool и пишет итоговый лог');
+- unit/lifecycle.test.js:4: test.todo('повторный shutdown возвращает тот же promise и не закрывает ресурсы дважды');
+- unit/lifecycle.test.js:5: test.todo('shutdown завершается ошибкой после ограниченного таймаута');
+- unit/logger.test.js:3: test.todo('logger пишет одну JSON-запись с обязательными полями');
+- unit/logger.test.js:4: test.todo('logger отбрасывает события ниже настроенного уровня');
+- unit/logger.test.js:5: test.todo('logger скрывает password, authorization, cookie и connectionString');
+- unit/logger.test.js:6: test.todo('requestLogger возвращает X-Request-Id и фиксирует метод, путь, статус и durationMs');
+- unit/release-config.test.js:3: test.todo('readConfig читает API_HOST и отклоняет пробельное значение');
+- unit/release-config.test.js:4: test.todo('readConfig применяет безопасные значения NODE_ENV, LOG_LEVEL и RELEASE_VERSION');
+- unit/release-config.test.js:5: test.todo('readConfig отклоняет неизвестные environment, log level и release version');
+- unit/release-config.test.js:6: test.todo('readConfig запрещает ENABLE_DEBUG_RESET=true в production');

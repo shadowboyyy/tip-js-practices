@@ -1,0 +1,713 @@
+{
+  "date": "2026-11-30T16:57:31.264Z",
+  "base": "http://127.0.0.1:5514",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "requestId": "093c572d-8313-4fc4-8a04-9231863c4df2",
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "requestId": "dc034faa-72b7-4eb8-9422-49256072d034",
+      "body": {
+        "status": "ready",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "status": 200,
+      "requestId": "7c6325f9-8cd7-4632-bda0-d206a5c97ae3",
+      "body": {
+        "data": [
+          {
+            "id": 1,
+            "title": "Изучить функции",
+            "completed": true,
+            "priority": "medium",
+            "categoryId": 1
+          },
+          {
+            "id": 4,
+            "title": "Подготовить модель задач",
+            "completed": false,
+            "priority": "high",
+            "categoryId": 2
+          },
+          {
+            "id": 7,
+            "title": "Проверить методы массивов",
+            "completed": false,
+            "priority": "low",
+            "categoryId": 1
+          },
+          {
+            "id": 10,
+            "title": "Оформить README",
+            "completed": true,
+            "priority": "medium",
+            "categoryId": 3
+          },
+          {
+            "id": 13,
+            "title": "Разобрать Promise",
+            "completed": false,
+            "priority": "high",
+            "categoryId": 1
+          },
+          {
+            "id": 16,
+            "title": "Проверить учебный API",
+            "completed": true,
+            "priority": "high",
+            "categoryId": 2
+          },
+          {
+            "id": 19,
+            "title": "Описать контракт запросов",
+            "completed": false,
+            "priority": "medium",
+            "categoryId": 3
+          },
+          {
+            "id": 22,
+            "title": "Подготовить демонстрацию",
+            "completed": false,
+            "priority": "low",
+            "categoryId": 2
+          },
+          {
+            "id": 25,
+            "title": "Исправить обработку ошибок",
+            "completed": true,
+            "priority": "high",
+            "categoryId": 2
+          },
+          {
+            "id": 28,
+            "title": "Добавить фильтры API",
+            "completed": false,
+            "priority": "medium",
+            "categoryId": 2
+          },
+          {
+            "id": 31,
+            "title": "Сверить отчёт",
+            "completed": true,
+            "priority": "low",
+            "categoryId": 3
+          },
+          {
+            "id": 34,
+            "title": "Провести рефакторинг клиента",
+            "completed": false,
+            "priority": "high",
+            "categoryId": 2
+          }
+        ],
+        "meta": {
+          "total": 12,
+          "filters": {
+            "completed": null,
+            "priority": null,
+            "categoryId": null,
+            "q": ""
+          }
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/debug/reset",
+      "status": 404,
+      "requestId": "f7027e45-a5df-4a07-b975-07dd381e1faf",
+      "body": {
+        "error": {
+          "code": "ROUTE_NOT_FOUND",
+          "message": "Маршрут не найден."
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "status": 201,
+      "requestId": "a0a39b94-1055-4dd2-ae15-24c3d8f18adc",
+      "body": {
+        "data": {
+          "id": 35,
+          "title": "Защита итогового релиза",
+          "completed": false,
+          "priority": "medium",
+          "categoryId": 1
+        }
+      }
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/tasks/35",
+      "status": 200,
+      "requestId": "22fd325d-a6f4-42ef-b01c-9efa29cef7f2",
+      "body": {
+        "data": {
+          "id": 35,
+          "title": "Защита итогового релиза",
+          "completed": true,
+          "priority": "medium",
+          "categoryId": 1
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/35",
+      "status": 200,
+      "requestId": "4d2a2e7e-8ab3-4f90-83ad-754d192ebf06",
+      "body": {
+        "data": {
+          "id": 35,
+          "title": "Защита итогового релиза",
+          "completed": true,
+          "priority": "medium",
+          "categoryId": 1
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tasks",
+      "status": 400,
+      "requestId": "c54c8157-8556-4114-b084-5103774f8a22",
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Проверьте данные задачи.",
+          "details": {
+            "title": "Длина названия после trim должна быть от 1 до 100.",
+            "priority": "Приоритет должен быть low, medium или high.",
+            "categoryId": "Категория не найдена."
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks?priority=medium&q=%D0%97%D0%B0%D1%89%D0%B8%D1%82%D0%B0%20%D0%B8%D1%82%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D1%80%D0%B5%D0%BB%D0%B8%D0%B7%D0%B0",
+      "status": 200,
+      "requestId": "0cd924e7-e8ce-4d59-ae46-a1803c25d427",
+      "body": {
+        "data": [
+          {
+            "id": 35,
+            "title": "Защита итогового релиза",
+            "completed": true,
+            "priority": "medium",
+            "categoryId": 1
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "filters": {
+            "completed": null,
+            "priority": "medium",
+            "categoryId": null,
+            "q": "Защита итогового релиза"
+          }
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "requestId": "84e3baf5-8681-4702-9271-fdaeb85f4357",
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 503,
+      "requestId": "d319f729-053c-474a-a92e-d7da4bed97dd",
+      "body": {
+        "status": "not_ready",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks",
+      "status": 503,
+      "requestId": "6f89fd13-0eb4-48ae-bb51-2b9889fda62f",
+      "body": {
+        "error": {
+          "code": "DATABASE_UNAVAILABLE",
+          "message": "База данных временно недоступна."
+        }
+      }
+    }
+  ],
+  "originalCount": 12,
+  "createdId": 35,
+  "restartPersistence": true,
+  "recovery": true,
+  "processUser": "node",
+  "noDevDependencies": "eslint и .env отсутствуют",
+  "services": [
+    {
+      "Service": "api",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "127.0.0.1:5514->5505/tcp"
+    },
+    {
+      "Service": "db",
+      "State": "running",
+      "Health": "healthy",
+      "Ports": "5432/tcp"
+    }
+  ],
+  "logs": [
+    {
+      "host": "0.0.0.0",
+      "port": 5505,
+      "version": "1.0.0",
+      "timestamp": "2026-11-30T16:53:37.075Z",
+      "level": "info",
+      "event": "server_started"
+    },
+    {
+      "requestId": "fe389040-6274-43a5-a3b1-a04905a49c45",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 1.8002499999993233,
+      "timestamp": "2026-11-30T16:53:42.026Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "02bc995d-2e0e-44a8-8a91-4c62458e79d8",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.39220900000145775,
+      "timestamp": "2026-11-30T16:53:52.133Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "404a199d-0759-4e01-9b14-3d09d8518421",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.31054199999925913,
+      "timestamp": "2026-11-30T16:54:02.246Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "6a2eec94-e7ba-4025-bd5a-7c2a87720c25",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.23733299999730662,
+      "timestamp": "2026-11-30T16:54:12.364Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "a2d07c3e-9ead-4324-9e7d-fcd6342a291e",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.3865409999998519,
+      "timestamp": "2026-11-30T16:54:22.495Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "66c65c84-cdf5-4da4-adcb-c8ea6745d09f",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.3458749999990687,
+      "timestamp": "2026-11-30T16:54:32.632Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "4883742f-e3c3-4ccd-b07c-18978f6953a9",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.37612499999522697,
+      "timestamp": "2026-11-30T16:54:42.760Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "1844ffcc-1316-4a53-a207-2690096f8460",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.26850000000558794,
+      "timestamp": "2026-11-30T16:54:52.896Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "ded73c92-d002-4f8e-a78e-699afd28d900",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.3209999999962747,
+      "timestamp": "2026-11-30T16:55:03.025Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "0abc5059-1ba8-40d0-a7da-057bb99b71cb",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.317125000001397,
+      "timestamp": "2026-11-30T16:55:13.156Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "40c8a472-3cb1-49e1-b964-666d3a25a103",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.18024999999033753,
+      "timestamp": "2026-11-30T16:55:23.282Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "6a1ab958-74d8-43bc-90a1-05b4a779c269",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.2006249999976717,
+      "timestamp": "2026-11-30T16:55:33.403Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "c7a856e7-5957-4dae-aabb-21dffb37628e",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.2772499999991851,
+      "timestamp": "2026-11-30T16:55:43.520Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "6fad5b41-1e2a-410b-a8fa-26dbbaa3ca31",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.19108299998333678,
+      "timestamp": "2026-11-30T16:55:53.657Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "085df276-0f7f-416b-bdab-45e665acc417",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.3196250000037253,
+      "timestamp": "2026-11-30T16:56:03.804Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "87d309ec-d9d9-4433-b966-a9fc7c84bd36",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.23399999999674037,
+      "timestamp": "2026-11-30T16:56:13.930Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "1db66d28-5463-4e07-a27f-ec9b510d5050",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.5651249999937136,
+      "timestamp": "2026-11-30T16:56:24.069Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "968b29a3-1d3b-4b84-90b0-c4d7871e634e",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.19720799999777228,
+      "timestamp": "2026-11-30T16:56:34.194Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "d97c0629-84ce-4e9d-b4f4-ed9fc4120026",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.19912499998463318,
+      "timestamp": "2026-11-30T16:56:44.325Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "4a6f1ebf-a9f6-4b95-869b-bfb6cd9236b0",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.1799579999933485,
+      "timestamp": "2026-11-30T16:56:54.460Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "6754607b-a402-4a5e-88ce-5e78dcd9ca44",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.18025000000488944,
+      "timestamp": "2026-11-30T16:57:04.589Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "d5af9acd-8e40-4926-a607-57f426d57239",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.18904199998360127,
+      "timestamp": "2026-11-30T16:57:14.717Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "6a6ca2d5-0c58-4831-a3e7-f9ea421f5842",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.30820800000219606,
+      "timestamp": "2026-11-30T16:57:24.853Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "1c0a5768-37cd-462f-b338-456b9dcac3be",
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "durationMs": 12.047334000002593,
+      "timestamp": "2026-11-30T16:57:31.292Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "093c572d-8313-4fc4-8a04-9231863c4df2",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.2561250000144355,
+      "timestamp": "2026-11-30T16:57:31.296Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "dc034faa-72b7-4eb8-9422-49256072d034",
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "durationMs": 1.412624999997206,
+      "timestamp": "2026-11-30T16:57:31.300Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "7c6325f9-8cd7-4632-bda0-d206a5c97ae3",
+      "method": "GET",
+      "path": "/api/tasks",
+      "status": 200,
+      "durationMs": 7.997166999994079,
+      "timestamp": "2026-11-30T16:57:31.309Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "f7027e45-a5df-4a07-b975-07dd381e1faf",
+      "method": "POST",
+      "path": "/api/debug/reset",
+      "status": 404,
+      "durationMs": 0.7648749999934807,
+      "timestamp": "2026-11-30T16:57:31.311Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "a0a39b94-1055-4dd2-ae15-24c3d8f18adc",
+      "method": "POST",
+      "path": "/api/tasks",
+      "status": 201,
+      "durationMs": 11.170874999981606,
+      "timestamp": "2026-11-30T16:57:31.324Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "22fd325d-a6f4-42ef-b01c-9efa29cef7f2",
+      "method": "PATCH",
+      "path": "/api/tasks/35",
+      "status": 200,
+      "durationMs": 2.5409579999977723,
+      "timestamp": "2026-11-30T16:57:31.328Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "signal": "SIGTERM",
+      "timestamp": "2026-11-30T16:57:31.544Z",
+      "level": "info",
+      "event": "shutdown_started"
+    },
+    {
+      "signal": "SIGTERM",
+      "timestamp": "2026-11-30T16:57:31.545Z",
+      "level": "info",
+      "event": "shutdown_completed"
+    },
+    {
+      "host": "0.0.0.0",
+      "port": 5505,
+      "version": "1.0.0",
+      "timestamp": "2026-11-30T16:57:31.807Z",
+      "level": "info",
+      "event": "server_started"
+    },
+    {
+      "requestId": "8884d2ad-25a4-4893-aead-95230f39c992",
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "durationMs": 7.37991599999998,
+      "timestamp": "2026-11-30T16:57:32.256Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "4d2a2e7e-8ab3-4f90-83ad-754d192ebf06",
+      "method": "GET",
+      "path": "/api/tasks/35",
+      "status": 200,
+      "durationMs": 4.774125000000026,
+      "timestamp": "2026-11-30T16:57:32.266Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "c54c8157-8556-4114-b084-5103774f8a22",
+      "method": "POST",
+      "path": "/api/tasks",
+      "status": 400,
+      "durationMs": 9.665041999999971,
+      "timestamp": "2026-11-30T16:57:32.279Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "0cd924e7-e8ce-4d59-ae46-a1803c25d427",
+      "method": "GET",
+      "path": "/api/tasks",
+      "status": 200,
+      "durationMs": 2.8016660000000684,
+      "timestamp": "2026-11-30T16:57:32.284Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "timestamp": "2026-11-30T16:57:32.364Z",
+      "level": "error",
+      "event": "database_pool_error"
+    },
+    {
+      "requestId": "84e3baf5-8681-4702-9271-fdaeb85f4357",
+      "method": "GET",
+      "path": "/health/live",
+      "status": 200,
+      "durationMs": 0.5705840000000535,
+      "timestamp": "2026-11-30T16:57:32.470Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "d319f729-053c-474a-a92e-d7da4bed97dd",
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 503,
+      "durationMs": 138.974875,
+      "timestamp": "2026-11-30T16:57:32.610Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "6f89fd13-0eb4-48ae-bb51-2b9889fda62f",
+      "method": "GET",
+      "path": "/api/tasks",
+      "status": 503,
+      "durationMs": 4.2706249999999955,
+      "timestamp": "2026-11-30T16:57:32.615Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "23c4d470-5ecd-4720-b05c-fdc338e48889",
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 503,
+      "durationMs": 1.708750000000009,
+      "timestamp": "2026-11-30T16:57:32.747Z",
+      "level": "info",
+      "event": "http_request"
+    },
+    {
+      "requestId": "c04baa70-35f6-4c2a-819f-edb868379bba",
+      "method": "GET",
+      "path": "/health/ready",
+      "status": 200,
+      "durationMs": 18.949374999999918,
+      "timestamp": "2026-11-30T16:57:33.269Z",
+      "level": "info",
+      "event": "http_request"
+    }
+  ],
+  "smoke": "3 endpoints OK",
+  "browser": {
+    "version": "158.0.8127.88",
+    "errors": [],
+    "app": "http://127.0.0.1:5175/",
+    "releaseLabel": true,
+    "productionResetHidden": true,
+    "taskVisible": true
+  }
+}

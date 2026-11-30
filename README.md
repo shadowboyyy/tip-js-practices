@@ -34,3 +34,7 @@
 - [Сценарий защиты](./practice-14/docs/DEMO.md).
 
 Быстрый итоговый запуск выполняется из practice-14 командой docker compose up --build -d после заполнения локального .env. API на localhost:5514, React из practice-08 — на 5175; подробные команды в README ПР14.
+
+[Отчёт по практикам 13–14 с результатами проверок](./reports/practices-13-14/README.md).
+
+[Итоговый выпуск v1.0.0](https://github.com/shadowboyyy/tip-js-practices/tree/v1.0.0).

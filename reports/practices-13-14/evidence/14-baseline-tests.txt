@@ -1,0 +1,67 @@
+
+> tip-practice-14@1.0.0 test
+> node --test tests/unit/*.test.js tests/integration/*.test.js
+
+✔ health подтверждает БД и не раскрывает Express (21.326791ms)
+✔ GET списка применяет четыре фильтра (4.849667ms)
+✔ GET по id различает неверный, отсутствующий и существующий id (5.213583ms)
+✔ POST → PATCH → DELETE сохраняет контракт (8.076583ms)
+✔ debug reset доступен только при явном включении (2.571125ms)
+✔ POST отклоняет неверный media type, пустой и сломанный JSON (2.374458ms)
+✔ валидация отклоняет неизвестное поле и несуществующую категорию без изменения данных (2.646541ms)
+✔ 405 содержит Allow, а OPTIONS возвращает CORS-заголовки (1.572834ms)
+✔ SQLSTATE внешнего ключа и соединения переводятся в безопасные ошибки API (1.84ms)
+✔ гонка удаления между requireTask и PATCH возвращает 404 (1.037125ms)
+✔ GET /health/live отвечает 200 без обращения к PostgreSQL (0.405667ms) # TODO
+✔ GET /health/ready отвечает 200 и сообщает версию при доступной базе (0.055ms) # TODO
+✔ GET /health/ready отвечает 503 без внутренних деталей при отказе базы (0.03925ms) # TODO
+✔ readConfig читает полную корректную конфигурацию (0.413625ms)
+✔ readConfig использует безопасные значения по умолчанию (0.080167ms)
+✔ readConfig отклоняет отсутствие DATABASE_URL и строку из пробелов (0.176667ms)
+✔ readConfig отклоняет порт вне диапазона и нечисловой порт (0.540375ms)
+✔ readConfig принимает только true или false для ENABLE_DEBUG_RESET (0.066833ms)
+✔ shutdown прекращает приём запросов, закрывает pool и пишет итоговый лог (0.93975ms) # TODO
+✔ повторный shutdown возвращает тот же promise и не закрывает ресурсы дважды (0.148125ms) # TODO
+✔ shutdown завершается ошибкой после ограниченного таймаута (0.17275ms) # TODO
+✔ logger пишет одну JSON-запись с обязательными полями (0.507292ms) # TODO
+✔ logger отбрасывает события ниже настроенного уровня (0.063542ms) # TODO
+✔ logger скрывает password, authorization, cookie и connectionString (0.049583ms) # TODO
+✔ requestLogger возвращает X-Request-Id и фиксирует метод, путь, статус и durationMs (0.042625ms) # TODO
+✔ escapeLikePattern не изменяет обычный текст (0.495791ms)
+✔ SELECT без фильтров не содержит WHERE и имеет порядок (0.835334ms)
+✔ SELECT нумерует все параметры в фиксированном порядке (0.970375ms)
+✔ UPDATE использует фиксированный порядок независимо от JSON (0.15625ms)
+✔ escapeLikePattern экранирует %, _ и обратную косую черту (0.055459ms)
+✔ SELECT не помещает пользовательский q в SQL-текст (0.065ms)
+✔ UPDATE одного completed сохраняет значение false (0.068958ms)
+✔ UPDATE отклоняет пустой и неизвестный набор изменений (0.236792ms)
+✔ readConfig читает API_HOST и отклоняет пробельное значение (0.376958ms) # TODO
+✔ readConfig применяет безопасные значения NODE_ENV, LOG_LEVEL и RELEASE_VERSION (0.049458ms) # TODO
+✔ readConfig отклоняет неизвестные environment, log level и release version (0.048333ms) # TODO
+✔ readConfig запрещает ENABLE_DEBUG_RESET=true в production (0.041292ms) # TODO
+✔ createPostgresStore требует объект с query (0.543416ms)
+✔ ping и список категорий возвращают строки драйвера (0.652834ms)
+✔ getTask возвращает строку или null и параметризует id (0.304167ms)
+✔ createTask оставляет completed базе и возвращает RETURNING (0.102958ms)
+✔ updateTask и deleteTask обрабатывают отсутствующую строку (0.144167ms)
+✔ reset выполняет COMMIT одним client и освобождает его (0.234834ms)
+✔ reset при ошибке выполняет ROLLBACK, release и пробрасывает исходную ошибку (0.215291ms)
+✔ parsePositiveId принимает диапазон integer PostgreSQL (0.494583ms)
+✔ parsePositiveId отклоняет неоднозначные и недопустимые значения (0.069791ms)
+✔ parseFilters разбирает полный набор фильтров (0.393209ms)
+✔ parseFilters возвращает нейтральные значения без query (0.060083ms)
+✔ parseFilters отклоняет неизвестный и повторённый параметр (0.218833ms)
+✔ validateTaskInput нормализует POST без изменения исходного объекта (0.134875ms)
+✔ validateTaskInput сохраняет false при частичном обновлении (0.05775ms)
+✔ validateTaskInput отклоняет не-объект, массив и null (0.084709ms)
+✔ validateTaskInput сообщает обязательные и неизвестные поля POST (0.087292ms)
+✔ validateTaskInput отклоняет пустой PATCH и несуществующую категорию (0.122958ms)
+✔ validateTaskInput проверяет границы title, priority и тип completed (0.106458ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 14
+ℹ duration_ms 162.865125

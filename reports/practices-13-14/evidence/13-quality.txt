@@ -1,0 +1,93 @@
+
+> tip-practice-13@1.0.0 quality
+> npm run format:check && npm run lint && npm run check:markers && npm run test:coverage
+
+
+> tip-practice-13@1.0.0 format:check
+> prettier . --check
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> tip-practice-13@1.0.0 lint
+> eslint .
+
+
+> tip-practice-13@1.0.0 check:markers
+> node tools/check-test-markers.mjs
+
+Маркеры only/skip/todo не найдены.
+
+> tip-practice-13@1.0.0 test:coverage
+> node --test --experimental-test-coverage --test-coverage-include=src/**/*.js --test-coverage-exclude=src/server.js --test-coverage-exclude=src/db.js --test-coverage-lines=85 --test-coverage-functions=85 --test-coverage-branches=75 tests/unit/*.test.js tests/integration/*.test.js
+
+✔ health подтверждает БД и не раскрывает Express (28.073084ms)
+✔ GET списка применяет четыре фильтра (5.189334ms)
+✔ GET по id различает неверный, отсутствующий и существующий id (3.23225ms)
+✔ POST → PATCH → DELETE сохраняет контракт (7.896167ms)
+✔ debug reset доступен только при явном включении (2.631292ms)
+✔ POST отклоняет неверный media type, пустой и сломанный JSON (3.494959ms)
+✔ валидация отклоняет неизвестное поле и несуществующую категорию без изменения данных (1.969917ms)
+✔ 405 содержит Allow, а OPTIONS возвращает CORS-заголовки (1.605458ms)
+✔ SQLSTATE внешнего ключа и соединения переводятся в безопасные ошибки API (2.086334ms)
+✔ гонка удаления между requireTask и PATCH возвращает 404 (2.138625ms)
+✔ Вариант 4: PATCH completed=false возвращает задачу в работу, остальные поля сохранены (1.131625ms)
+✔ readConfig читает полную корректную конфигурацию (5.238084ms)
+✔ readConfig использует безопасные значения по умолчанию (0.112667ms)
+✔ readConfig отклоняет отсутствие DATABASE_URL и строку из пробелов (0.228792ms)
+✔ readConfig отклоняет порт вне диапазона и нечисловой порт (0.095083ms)
+✔ readConfig принимает только true или false для ENABLE_DEBUG_RESET (0.074792ms)
+✔ escapeLikePattern не изменяет обычный текст (0.551125ms)
+✔ SELECT без фильтров не содержит WHERE и имеет порядок (0.559333ms)
+✔ SELECT нумерует все параметры в фиксированном порядке (0.26725ms)
+✔ UPDATE использует фиксированный порядок независимо от JSON (0.163208ms)
+✔ escapeLikePattern экранирует %, _ и обратную косую черту (0.063208ms)
+✔ SELECT не помещает пользовательский q в SQL-текст (0.054459ms)
+✔ UPDATE одного completed сохраняет значение false (0.0655ms)
+✔ UPDATE отклоняет пустой и неизвестный набор изменений (0.223625ms)
+✔ createPostgresStore требует объект с query (0.701334ms)
+✔ ping и список категорий возвращают строки драйвера (0.379083ms)
+✔ getTask возвращает строку или null и параметризует id (0.355209ms)
+✔ createTask оставляет completed базе и возвращает RETURNING (0.087584ms)
+✔ updateTask и deleteTask обрабатывают отсутствующую строку (0.146ms)
+✔ reset выполняет COMMIT одним client и освобождает его (0.252041ms)
+✔ reset при ошибке выполняет ROLLBACK, release и пробрасывает исходную ошибку (0.160125ms)
+✔ parsePositiveId принимает диапазон integer PostgreSQL (0.550542ms)
+✔ parsePositiveId отклоняет неоднозначные и недопустимые значения (0.06975ms)
+✔ parseFilters разбирает полный набор фильтров (0.532542ms)
+✔ parseFilters возвращает нейтральные значения без query (0.05725ms)
+✔ parseFilters отклоняет неизвестный и повторённый параметр (0.25275ms)
+✔ validateTaskInput нормализует POST без изменения исходного объекта (0.167375ms)
+✔ validateTaskInput сохраняет false при частичном обновлении (0.06675ms)
+✔ validateTaskInput отклоняет не-объект, массив и null (0.096792ms)
+✔ validateTaskInput сообщает обязательные и неизвестные поля POST (0.102583ms)
+✔ validateTaskInput отклоняет пустой PATCH и несуществующую категорию (0.084375ms)
+✔ validateTaskInput проверяет границы title, priority и тип completed (4.134ms)
+✔ Вариант 4: completed=false проходит из JSON в SQL без потери поля (1.060542ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.497166
+ℹ start of coverage report
+ℹ ----------------------------------------------------------------------
+ℹ file                | line % | branch % | funcs % | uncovered lines
+ℹ ----------------------------------------------------------------------
+ℹ src                 |        |          |         | 
+ℹ  app.js             |  93.55 |    85.71 |  100.00 | 7-8
+ℹ  config.js          | 100.00 |   100.00 |  100.00 | 
+ℹ  errors.js          |  92.54 |    61.54 |  100.00 | 22-23 27 32-33
+ℹ  json-body.js       | 100.00 |    88.89 |  100.00 | 
+ℹ  query-builders.js  | 100.00 |   100.00 |  100.00 | 
+ℹ  routes.js          |  92.59 |    90.48 |   91.67 | 17-18 23-24 55-56
+ℹ  store.js           |  97.96 |    93.33 |   88.89 | 22-24
+ℹ  task-resource.js   | 100.00 |   100.00 |  100.00 | 
+ℹ  task-validation.js | 100.00 |   100.00 |  100.00 | 
+ℹ  validation.js      | 100.00 |   100.00 |  100.00 | 
+ℹ ----------------------------------------------------------------------
+ℹ all files           |  97.46 |    92.57 |   95.65 | 
+ℹ ----------------------------------------------------------------------
+ℹ end of coverage report

@@ -165,3 +165,12 @@ Named volume хранит файлы PostgreSQL между пересоздан�
 ## Фактический итог локального gate
 
 Release:check: exit 0; 58 локальных тестов pass, 0 fail/todo/skip; DB: 1 pass. Покрытие: строки 97,69%, функции 93,33%, ветви 93,58%. Dockerfile --check: no warnings. Использован PostgreSQL 17-alpine. Подробный протокол контейнерного прогона — в verification.json общего отчёта.
+
+## Ссылки на опубликованный результат
+
+- [Коммит реализации релиза](https://github.com/shadowboyyy/tip-js-practices/commit/1a7199d3f406c37e74e2d651e8845421b81d6707).
+- [Аннотированный тег v1.0.0](https://github.com/shadowboyyy/tip-js-practices/tree/v1.0.0).
+- [Успешный workflow Quality](https://github.com/shadowboyyy/tip-js-practices/actions/runs/46467962476).
+- [Общий отчёт Word/PDF, скриншоты и протокол](../reports/practices-13-14/README.md).
+
+Финальный commit выпуска с отчётом определяется аннотированным тегом: `git rev-parse v1.0.0^{}`. PR не создавался: изменения опубликованы в основной ветке.
