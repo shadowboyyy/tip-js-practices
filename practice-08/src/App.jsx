@@ -7,6 +7,8 @@ import TaskFilters from './components/TaskFilters.jsx';
 import TaskList from './components/TaskList.jsx';
 
 export default function App() {
+  const releaseVersion = import.meta.env.VITE_RELEASE_VERSION;
+  const debugResetEnabled = import.meta.env.VITE_ENABLE_DEBUG_RESET !== 'false';
   const [filters, setFilters] = useState(createInitialFilters);
   // Снимок редактируемой записи сохраняется даже при её исчезновении из выборки.
   const [editingTask, setEditingTask] = useState(null);
@@ -42,12 +44,12 @@ export default function App() {
   }
   return <main>
     <h1>Задачи: React и API</h1>
-    <p>Практика 8 · Захаров Артём · ЭФБО-14-25 · Вариант 4</p>
+    <p>{releaseVersion ? `Итоговый проект ${releaseVersion}` : 'Практика 8'} · Захаров Артём · ЭФБО-14-25 · Вариант 4</p>
     <p>API: {apiBaseUrl}</p>
-    <p>Изменения сохраняются до перезапуска учебного сервера.</p>
+    <p>{releaseVersion ? 'Задачи хранятся в PostgreSQL и сохраняются после перезапуска API.' : 'Изменения сохраняются до перезапуска учебного сервера.'}</p>
     <TaskFilters filters={filters} categories={categories} onChange={setFilters} />
     <button type="button" onClick={data.refresh}>Обновить список</button>
-    <button type="button" disabled={disabled} onClick={reset}>Восстановить набор</button>
+    {debugResetEnabled && <button type="button" disabled={disabled} onClick={reset}>Восстановить набор</button>}
     <p role="status">{data.pending ? 'Сохранение…' : notice}</p>
     {data.mutationError && <p role="alert">Изменение не подтверждено: {data.mutationError.message.replace(/\.$/, '')}. При сетевой ошибке обновите список перед повтором.</p>}
     {categories.length > 0 && <TaskForm key={editingTask?.id ?? 'new'} categories={categories} initialTask={editingTask} onSave={save} onCancel={() => setEditingTask(null)} disabled={disabled} />}
